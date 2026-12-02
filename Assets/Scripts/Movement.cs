@@ -6,6 +6,7 @@ using UnityEngine;
 //
 public class Movement : MonoBehaviour
 {
+    [SerializeField] Transform target;
     // Movement
     // [SerializeField] gör så att variablen visas i inspectorn i Unity
     // private gör så att scriptet "Movement" är den enda använder den variabeln
@@ -20,7 +21,7 @@ public class Movement : MonoBehaviour
     [SerializeField] private float accelerationTime = 0.1f;
     // decelerationTime = antal tid när du decelererar
     [SerializeField] private float decelerationTime = 0.1f;
-
+    
     // Jumping
     // coyoteTime = 
     [SerializeField] private float coyoteTime = 0.15f;
@@ -65,14 +66,18 @@ public class Movement : MonoBehaviour
     private bool jumpInputHeld;
     private float coyoteTimeCounter;
     private float jumpbuffercounter;
-    private bool isJumping;
+    private bool isJumping; 
 
     private void Awake()
     {
         // GetComponent 
         // freezeRotation 
+        // collisionDetectionMode 
+        // Continuous 
+        // interpolation 
+        //
         rb = GetComponent<Rigidbody>();
-        rb.freezeRotation = true;
+        /*rb.freezeRotation = true;*/
         rb.collisionDetectionMode = CollisionDetectionMode.Continuous;
         rb.interpolation = RigidbodyInterpolation.Interpolate;
     }
@@ -80,7 +85,8 @@ public class Movement : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
+      
     }
 
     private void FixedUpdate()
@@ -92,14 +98,20 @@ public class Movement : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // 
+        // applyMovement 
+        // handleJumping 
         applyMovement();
         handleJumping();
+        float angle = Mathf.Atan((target.position.x - transform.position.x) / (target.position.z - transform.position.z));    //Possibly wrong sign, depending on your setup
+
+        transform.rotation = Quaternion.Euler(transform.rotation.eulerAngles.x, angle, transform.rotation.eulerAngles.z);
+        
     }
 
     private void OnDrawGizmos()
     {
-        // 
+        // Gizmos 
+        // DrawRay 
         Gizmos.DrawRay(groundCheck.position, Vector3.down * groundCheckDistance);
     }
 
