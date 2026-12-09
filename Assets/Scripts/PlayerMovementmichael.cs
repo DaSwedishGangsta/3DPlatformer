@@ -50,12 +50,25 @@ public class PlayerMovement : MonoBehaviour {
         rb = GetComponent<Rigidbody>();
     }
     
-    void Start() {
+    void Start() 
+    {
         playerScale =  transform.localScale;
         
     }
 
-        
+    /*void Update()
+    {
+        movement.x = Input.GetAxisRaw("Horizontal");
+        movement.y = Input.GetAxisRaw("Vertical");
+    }
+
+    private void FixedUpdate()
+    {
+        Vector3 direction = movement.normalized;
+        rb.MovePosition(rb.position + direction * moveSpeed * Time.fixedDeltaTime);
+    }*/
+
+
     private void FixedUpdate() {
         Movement();
     }
@@ -73,6 +86,10 @@ public class PlayerMovement : MonoBehaviour {
         y = Input.GetAxisRaw("Vertical");
         jumping = Input.GetButton("Jump");
         crouching = Input.GetKey(KeyCode.C);
+        
+        /*float a = x + y;
+        x /= a;
+        y /= a;*/
       
         //Crouching
         if (Input.GetKeyDown(KeyCode.C))
